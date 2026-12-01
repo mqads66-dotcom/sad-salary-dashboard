@@ -22,7 +22,10 @@
     };
   </script>
   <style>
-    /* إعدادات عامة للراحة البصرية وسهولة القراءة — هوية منصة سد */
+    /* =========================================================================
+       إعدادات التنسيق والراحة البصرية — منصة سد (SAD PLATFORM)
+       الشعار: "السد اللي يوقف العشوائية"
+       ========================================================================= */
     :root {
       --font-scale: 1;
     }
@@ -39,7 +42,7 @@
       line-height: 1.65;
     }
 
-    /* وضع تكبير الخط الإضافي (دعم تكبير متدرج أو واضح لكبار السن) */
+    /* تكبير الخط المتدرج لراحة كبار السن ومتوسطي الأعمار */
     body.large-font {
       --font-scale: 1.15;
     }
@@ -48,7 +51,7 @@
       --font-scale: 1.28;
     }
 
-    /* وضع التباين العالي لراحة العين وكبار السن */
+    /* وضع التباين العالي */
     body.high-contrast {
       background-color: #ffffff !important;
       color: #000000 !important;
@@ -83,7 +86,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* إخفاء عناصر التحكم غير الضرورية عند الطباعة */
+    /* إخفاء عناصر التحكم عند الطباعة */
     @media print {
       body {
         background-color: #ffffff !important;
@@ -104,551 +107,637 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- قالب أيقونة شعار منصة سد (SVG مدمج عالي الدقة) -->
+  <!-- =========================================================================
+       شعار منصة سد الهندسي (SVG مدمج):
+       مربع داكن بزوايا دائرية، سهم من اليسار نحو السد، جدار السد العمودي،
+       وثلاثة خطوط أفقية على اليمين تمثل التدفق المنظم
+       ========================================================================= -->
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
     <symbol id="sad-platform-logo" viewBox="0 0 64 64">
-      <!-- مربع أسود بزوايا دائرية -->
       <rect x="4" y="4" width="56" height="56" rx="14" fill="#11161b" />
-      <!-- عمود أبيض رأسي في المنتصف كرمز للسد -->
+      <path d="M12 21 L22.5 32 L12 43" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
       <rect x="29" y="14" width="6" height="36" rx="2.5" fill="#ffffff" />
-      <!-- خطان مائلان على اليسار يشكلان زاوية/سهم موجّه نحو السد -->
-      <path d="M13 21 L23.5 32 L13 43" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-      <!-- ثلاثة خطوط أفقية متوازية على اليمين (قائمة/بيانات منظمة) -->
-      <line x1="40" y1="21" x2="51" y2="21" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-      <line x1="40" y1="32" x2="51" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
-      <line x1="40" y1="43" x2="51" y2="43" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+      <line x1="40" y1="21" x2="52" y2="21" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+      <line x1="40" y1="32" x2="52" y2="32" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+      <line x1="40" y1="43" x2="52" y2="43" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
     </symbol>
   </svg>
 
-  <!-- الشريط العلوي بهوية منصة سد وأدوات الراحة والطباعة -->
-  <header class="bg-white border-b-2 border-slate-200 sticky top-0 z-30 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+  <!-- =========================================================================
+       شاشة رمز التفعيل / الدخول (بدون إظهار الرمز أو وضعه كقيمة افتراضية أو placeholder)
+       ========================================================================= -->
+  <section
+    id="accessGateScreen"
+    aria-labelledby="gateTitle"
+    class="min-h-screen flex items-center justify-center px-4 py-10 bg-[#f6f8f7]"
+  >
+    <div class="surface-card w-full max-w-lg bg-white rounded-3xl p-6 sm:p-8 border-2 border-slate-200 shadow-lg space-y-6">
       <!-- هوية منصة سد -->
-      <div class="flex items-center gap-3.5">
-        <svg class="w-14 h-14 shrink-0" role="img" aria-label="شعار منصة سد">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <svg class="w-20 h-20" role="img" aria-label="شعار منصة سد">
           <use href="#sad-platform-logo"></use>
         </svg>
-        <div>
-          <div class="flex flex-wrap items-baseline gap-2">
-            <span class="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <h1 id="gateTitle" class="text-3xl sm:text-4xl font-black text-slate-950">
               منصة سد
-            </span>
-            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">
+            </h1>
+            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest px-3 py-1 rounded-xl bg-slate-900 text-white">
               SAD PLATFORM
             </span>
           </div>
-          <p class="text-sm sm:text-base font-bold text-slate-700 muted-text">
-            السد اللي يوقف العشوائية — إدارة الراتب والمصاريف والسلف
+          <p class="text-base sm:text-lg font-extrabold text-emerald-900">
+            السد اللي يوقف العشوائية
+          </p>
+          <p class="text-sm sm:text-base font-bold text-slate-600 muted-text">
+            أدخل رمز التفعيل الخاص بك لفتح لوحة حساب الراتب والمصاريف والسلف
           </p>
         </div>
       </div>
 
-      <!-- أزرار التحكم العلوية: حفظ تلقائي، تكبير الخط، تباين عالٍ، وطباعة -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 no-print">
-        <div
-          id="autoSaveIndicator"
-          class="soft-badge px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold text-sm sm:text-base flex items-center gap-2"
-          title="يتم حفظ بياناتك تلقائياً في المتصفح"
-        >
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
-          <span id="saveStatusText">حفظ تلقائي</span>
+      <!-- نموذج إدخال رمز التفعيل -->
+      <form id="accessCodeForm" onsubmit="unlockWithCode(event)" class="space-y-4">
+        <div>
+          <label for="accessCodeInput" class="block text-lg font-extrabold text-slate-950 mb-2">
+            رمز التفعيل
+          </label>
+          <input
+            id="accessCodeInput"
+            type="password"
+            autocomplete="off"
+            value=""
+            required
+            placeholder="أدخل رمز التفعيل"
+            oninput="clearAccessError()"
+            class="w-full text-center text-xl sm:text-2xl font-black tracking-wider px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+          />
+          <p id="accessCodeError" class="mt-2 text-sm sm:text-base font-extrabold text-rose-800 hidden" role="alert">
+            رمز التفعيل غير صحيح. تأكد من كتابة الرمز الصحيح وحاول مرة أخرى.
+          </p>
         </div>
 
         <button
-          id="btnFontSize"
-          type="button"
-          onclick="cycleFontSize()"
-          class="px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-950 font-extrabold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
-          aria-pressed="false"
+          type="submit"
+          class="w-full py-4 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-lg sm:text-xl transition cursor-pointer shadow-sm"
         >
-          <span>أ+</span>
-          <span id="fontSizeLabel">تكبير الخط</span>
+          تفعيل ودخول النظام
         </button>
+      </form>
 
-        <button
-          id="btnContrast"
-          type="button"
-          onclick="toggleHighContrast()"
-          class="px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-950 font-extrabold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
-          aria-pressed="false"
-        >
-          <span>◐</span>
-          <span>تباين عالٍ</span>
-        </button>
+      <!-- ملاحظات توضيحية -->
+      <div class="rounded-2xl bg-slate-100 border border-slate-200 p-4 text-sm font-bold text-slate-700 muted-text space-y-1.5">
+        <p>• بعد تفعيل الرمز، يبقى النظام مفتوحاً على هذا المتصفح مع حفظ بياناتك تلقائياً.</p>
+        <p>• إذا لم يصلك رمز التفعيل بعد، تواصل مع المسؤول لإتمام التفعيل واستلام الرمز.</p>
+      </div>
+    </div>
+  </section>
 
-        <button
-          type="button"
-          onclick="window.print()"
-          class="px-4 py-2.5 rounded-xl border-2 border-slate-900 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer"
-        >
-          <svg class="w-5 h-5" aria-hidden="true">
+  <!-- =========================================================================
+       الواجهة الرئيسية للداشبورد (تظهر بعد إدخال الرمز الصحيح)
+       ========================================================================= -->
+  <div id="appShell" class="hidden">
+
+    <!-- الشريط العلوي بهوية منصة سد وأدوات الراحة والطباعة والقفل -->
+    <header class="bg-white border-b-2 border-slate-200 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <!-- هوية منصة سد -->
+        <div class="flex items-center gap-3.5">
+          <svg class="w-14 h-14 shrink-0" role="img" aria-label="شعار منصة سد">
             <use href="#sad-platform-logo"></use>
           </svg>
-          <span>طباعة</span>
+          <div>
+            <div class="flex flex-wrap items-baseline gap-2">
+              <span class="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+                منصة سد
+              </span>
+              <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-lg bg-slate-900 text-white">
+                SAD PLATFORM
+              </span>
+            </div>
+            <p class="text-sm sm:text-base font-bold text-slate-700 muted-text">
+              السد اللي يوقف العشوائية — إدارة الراتب والمصاريف والسلف
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم العلوية -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 no-print">
+          <div
+            id="autoSaveIndicator"
+            class="soft-badge px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold text-sm sm:text-base flex items-center gap-2"
+            title="يتم حفظ بياناتك تلقائياً في المتصفح"
+          >
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>
+            <span id="saveStatusText">حفظ تلقائي</span>
+          </div>
+
+          <button
+            id="btnFontSize"
+            type="button"
+            onclick="cycleFontSize()"
+            class="px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-950 font-extrabold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>أ+</span>
+            <span id="fontSizeLabel">تكبير الخط</span>
+          </button>
+
+          <button
+            id="btnContrast"
+            type="button"
+            onclick="toggleHighContrast()"
+            class="px-3.5 py-2.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-950 font-extrabold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
+            aria-pressed="false"
+          >
+            <span>◐</span>
+            <span>تباين عالٍ</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-3.5 py-2.5 rounded-xl border-2 border-slate-900 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🖨️</span>
+            <span>طباعة</span>
+          </button>
+
+          <!-- زر قفل النظام لإعادة اختبار شاشة رمز التفعيل -->
+          <button
+            id="btnLockApp"
+            type="button"
+            onclick="lockApplication()"
+            title="قفل النظام والعودة لشاشة رمز التفعيل"
+            class="px-3.5 py-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 hover:bg-amber-100 text-amber-950 font-extrabold text-sm sm:text-base transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🔒</span>
+            <span>قفل</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- حاوية التنبيهات -->
+    <div id="toastBanner" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 hidden no-print" role="status" aria-live="polite">
+      <div id="toastInner" class="rounded-2xl px-4 py-3.5 text-base sm:text-lg font-extrabold flex items-center justify-between gap-3 border-2">
+        <span id="toastText"></span>
+        <button type="button" onclick="hideToast()" class="px-2.5 py-1 rounded-lg text-sm font-black opacity-80 hover:opacity-100 cursor-pointer" aria-label="إغلاق التنبيه">
+          ✕
         </button>
       </div>
     </div>
-  </header>
 
-  <!-- حاوية التنبيهات والرسائل الودية -->
-  <div id="toastBanner" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 hidden no-print" role="status" aria-live="polite">
-    <div id="toastInner" class="rounded-2xl px-4 py-3.5 text-base sm:text-lg font-extrabold flex items-center justify-between gap-3 border-2">
-      <span id="toastText"></span>
-      <button type="button" onclick="hideToast()" class="px-2.5 py-1 rounded-lg text-sm font-black opacity-80 hover:opacity-100 cursor-pointer" aria-label="إغلاق التنبيه">
-        ✕
-      </button>
-    </div>
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-7">
+
+      <!-- شريط الأدوات السريعة -->
+      <section class="surface-card bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
+        <div class="flex items-center gap-2.5 text-slate-700 muted-text text-sm sm:text-base font-bold">
+          <span class="inline-block w-3 h-3 rounded-full bg-emerald-600"></span>
+          <span>أرقامك محفوظة تلقائياً في جهازك ومتصفحك، ولا تُرسل لأي جهة خارجية.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openResetModal()"
+            class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-950 border-2 border-rose-300 font-extrabold text-sm sm:text-base transition cursor-pointer"
+          >
+            🗑️ تصفير البيانات
+          </button>
+        </div>
+      </section>
+
+      <!-- القسم الأول: بطاقات الملخص العلوية وشريط التقدم -->
+      <section aria-labelledby="dashboardHeading" class="space-y-5 print-break">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="dashboardHeading" class="text-2xl sm:text-3xl font-black text-slate-950">
+              ملخص الراتب والمصاريف والسلف الشهري
+            </h2>
+            <p class="text-sm sm:text-base font-bold text-slate-600 muted-text">
+              أدخل راتبك وأي دخل إضافي لترى استقطاعات السلف والمصاريف والصافي المتبقي فوراً
+            </p>
+          </div>
+          <span id="budgetHealthPill" class="soft-badge text-base font-black px-4 py-2 rounded-2xl bg-emerald-100 text-emerald-950 border border-emerald-300">
+            فائض
+          </span>
+        </div>
+
+        <!-- بطاقة إدخال الراتب الأساسي والدخل الإضافي -->
+        <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="baseSalaryInput" class="block text-lg sm:text-xl font-extrabold text-slate-950 mb-2">
+                الراتب الشهري الأساسي (د.ع)
+              </label>
+              <div class="relative">
+                <input
+                  id="baseSalaryInput"
+                  type="number"
+                  min="0"
+                  step="5000"
+                  placeholder="مثلاً: 1000000"
+                  oninput="updateIncome()"
+                  class="w-full text-xl sm:text-2xl font-extrabold num-display px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+                />
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-slate-600 muted-text pointer-events-none">
+                  د.ع
+                </span>
+              </div>
+              <p id="baseSalaryFormatted" class="mt-1.5 text-sm sm:text-base font-bold text-emerald-900 num-display"></p>
+            </div>
+
+            <div>
+              <label for="extraIncomeInput" class="block text-lg sm:text-xl font-extrabold text-slate-950 mb-2">
+                دخل إضافي هذا الشهر (د.ع)
+              </label>
+              <div class="relative">
+                <input
+                  id="extraIncomeInput"
+                  type="number"
+                  min="0"
+                  step="5000"
+                  placeholder="مثلاً: عمل إضافي أو مكافأة"
+                  oninput="updateIncome()"
+                  class="w-full text-xl sm:text-2xl font-extrabold num-display px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+                />
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-slate-600 muted-text pointer-events-none">
+                  د.ع
+                </span>
+              </div>
+              <p id="extraIncomeFormatted" class="mt-1.5 text-sm sm:text-base font-bold text-slate-600 muted-text num-display"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 بطاقات ملخص رئيسية -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- البطاقة 1: إجمالي الدخل -->
+          <div class="surface-card bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="text-base sm:text-lg font-extrabold text-slate-700 muted-text">
+              إجمالي الدخل
+            </div>
+            <div id="cardTotalIncome" class="text-2xl sm:text-3xl font-black text-slate-950 num-display my-2">
+              0 د.ع
+            </div>
+            <div class="text-sm font-bold text-slate-500 muted-text">
+              الراتب الأساسي + الدخل الإضافي
+            </div>
+          </div>
+
+          <!-- البطاقة 2: إجمالي المصاريف والالتزامات الشهرية -->
+          <div class="surface-card bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="text-base sm:text-lg font-extrabold text-slate-700 muted-text">
+              إجمالي المصاريف والالتزامات
+            </div>
+            <div id="cardTotalOutflow" class="text-2xl sm:text-3xl font-black text-rose-900 num-display my-2">
+              0 د.ع
+            </div>
+            <div id="cardOutflowBreakdown" class="text-sm font-bold text-slate-500 muted-text num-display">
+              مصاريف: 0 د.ع • استقطاعات: 0 د.ع
+            </div>
+          </div>
+
+          <!-- البطاقة 3: المتبقي الكلي للسلف والديون -->
+          <div class="surface-card bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex flex-col justify-between">
+            <div class="text-base sm:text-lg font-extrabold text-slate-700 muted-text">
+              المتبقي الكلي للسلف والديون
+            </div>
+            <div id="cardDebtsTotalRemaining" class="text-2xl sm:text-3xl font-black text-slate-900 num-display my-2">
+              0 د.ع
+            </div>
+            <div id="cardExpensesCount" class="text-sm font-bold text-slate-500 muted-text">
+              0 بند مصروف مسجل
+            </div>
+          </div>
+
+          <!-- البطاقة 4: الصافي المتبقي ونسبته -->
+          <div id="remainingCard" class="surface-card rounded-3xl p-5 border-2 transition-colors shadow-sm flex flex-col justify-between bg-emerald-50 border-emerald-500">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-base sm:text-lg font-black text-slate-900">
+                الصافي المتبقي
+              </span>
+              <span id="remainingStatusTag" class="text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950">
+                فائض
+              </span>
+            </div>
+            <div id="cardRemaining" class="text-2xl sm:text-3xl font-black text-emerald-900 num-display my-2">
+              0 د.ع
+            </div>
+            <div id="remainingRatioText" class="text-sm font-bold text-emerald-950 num-display">
+              نسبة المتبقي: 0% • أدخل راتبك لبدء الحساب.
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط التقدم البصري ونسب التوزيع -->
+        <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-base sm:text-lg font-extrabold text-slate-950">
+            <span>نسبة توزيع الدخل الشهري</span>
+            <span id="progressSummaryText" class="num-display text-slate-800 muted-text">0% مستقطع ومصروف • 0% متبقي</span>
+          </div>
+
+          <div class="w-full h-7 rounded-full bg-slate-200 overflow-hidden flex border border-slate-300" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgressBar">
+            <div id="barDebts" class="h-full bg-rose-800 transition-all duration-300" style="width: 0%" title="استقطاعات السلف والديون"></div>
+            <div id="barExpenses" class="h-full bg-slate-600 transition-all duration-300" style="width: 0%" title="إجمالي المصاريف"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-5 text-sm sm:text-base font-bold text-slate-700 muted-text pt-1">
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md bg-rose-800 inline-block"></span>
+              <span id="legendDebts" class="num-display">سلف وديون: 0%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md bg-slate-600 inline-block"></span>
+              <span id="legendExpenses" class="num-display">مصاريف: 0%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-4 h-4 rounded-md bg-emerald-600 inline-block"></span>
+              <span id="legendRemaining" class="num-display">نسبة المتبقي: 0%</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- القسم الثاني: المصاريف اليومية والثابتة -->
+      <section aria-labelledby="expensesHeading" class="space-y-4 print-break">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="expensesHeading" class="text-2xl sm:text-3xl font-black text-slate-950">
+            المصاريف اليومية والثابتة
+          </h2>
+          <span class="soft-badge text-base sm:text-lg font-extrabold px-4 py-1.5 rounded-2xl bg-slate-100 text-slate-950 border border-slate-300 num-display" id="expensesTotalBadge">
+            المجموع: 0 د.ع
+          </span>
+        </div>
+
+        <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <!-- أزرار إضافة سريعة لبنود شائعة -->
+          <div class="no-print">
+            <p class="text-base font-extrabold text-slate-800 muted-text mb-2.5">
+              إضافة سريعة لبنود شائعة (تعبئة فورية للبند والفئة):
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="pickQuickExpense('معيشة ومسواك', 'معيشة وطعام')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                🛒 معيشة ومسواك
+              </button>
+              <button type="button" onclick="pickQuickExpense('اشتراك مولدة', 'إيجار وفواتير')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                ⚡ اشتراك مولدة
+              </button>
+              <button type="button" onclick="pickQuickExpense('اشتراك إنترنت', 'إيجار وفواتير')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                📶 اشتراك إنترنت
+              </button>
+              <button type="button" onclick="pickQuickExpense('إيجار المنزل', 'إيجار وفواتير')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                🏠 إيجار المنزل
+              </button>
+              <button type="button" onclick="pickQuickExpense('مواصلات ووقود', 'مواصلات')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                🚕 مواصلات ووقود
+              </button>
+              <button type="button" onclick="pickQuickExpense('علاج ومراجعة طبية', 'صحة')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
+                💊 علاج ومراجعة طبية
+              </button>
+            </div>
+          </div>
+
+          <!-- نموذج إضافة مصروف -->
+          <form id="expenseForm" onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end no-print">
+            <div class="lg:col-span-2">
+              <label for="expenseDate" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                التاريخ
+              </label>
+              <input
+                id="expenseDate"
+                type="date"
+                required
+                class="w-full text-base sm:text-lg font-bold num-display px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="lg:col-span-4">
+              <label for="expenseName" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                البند / الوصف
+              </label>
+              <input
+                id="expenseName"
+                type="text"
+                required
+                placeholder="مثلاً: مسواك أو أجرة مولدة"
+                class="w-full text-lg font-bold px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="expenseCategory" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                الفئة
+              </label>
+              <select
+                id="expenseCategory"
+                class="w-full text-lg font-bold px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              >
+                <option value="معيشة وطعام">معيشة وطعام</option>
+                <option value="إيجار وفواتير">إيجار وفواتير</option>
+                <option value="مواصلات">مواصلات</option>
+                <option value="صحة">صحة</option>
+                <option value="متفرقات">متفرقات</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="expenseAmount" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                المبلغ (د.ع)
+              </label>
+              <input
+                id="expenseAmount"
+                type="number"
+                min="250"
+                step="250"
+                required
+                placeholder="مثلاً: 25000"
+                class="w-full text-lg font-extrabold num-display px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-12 flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-lg transition cursor-pointer shadow-sm"
+              >
+                + إضافة مصروف
+              </button>
+            </div>
+          </form>
+
+          <!-- جدول المصاريف المسجلة -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-950 border-b border-slate-200 text-base sm:text-lg">
+                  <th class="py-3.5 px-4 font-black">التاريخ</th>
+                  <th class="py-3.5 px-4 font-black">البند / الوصف</th>
+                  <th class="py-3.5 px-4 font-black">الفئة</th>
+                  <th class="py-3.5 px-4 font-black">المبلغ</th>
+                  <th class="py-3.5 px-4 font-black text-center no-print">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody" class="divide-y divide-slate-200 text-base sm:text-lg font-semibold">
+                <!-- تُملأ تلقائياً عبر الجافاسكربت -->
+              </tbody>
+              <tfoot>
+                <tr class="bg-slate-100/80 text-slate-950 font-black text-lg sm:text-xl border-t-2 border-slate-300">
+                  <td colspan="3" class="py-3.5 px-4">المجموع الكلي للمصاريف</td>
+                  <td id="expensesTableTotal" class="py-3.5 px-4 text-slate-950 num-display">0 د.ع</td>
+                  <td class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- القسم الثالث: السلف والديون والأقساط -->
+      <section aria-labelledby="debtsHeading" class="space-y-4 print-break">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="debtsHeading" class="text-2xl sm:text-3xl font-black text-slate-950">
+            السلف والديون والأقساط
+          </h2>
+          <span class="soft-badge text-base sm:text-lg font-extrabold px-4 py-1.5 rounded-2xl bg-rose-100 text-rose-950 border border-rose-300 num-display" id="debtsMonthlyBadge">
+            الاستقطاع الشهري: 0 د.ع
+          </span>
+        </div>
+
+        <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+          <!-- نموذج إضافة التزام جديد (سلفة / قسط / دين) -->
+          <form id="debtForm" onsubmit="addDebt(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end no-print">
+            <div class="lg:col-span-3">
+              <label for="debtParty" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                اسم الجهة أو الشخص
+              </label>
+              <input
+                id="debtParty"
+                type="text"
+                required
+                placeholder="مثلاً: سلفة الدائرة أو مصرف"
+                class="w-full text-lg font-bold px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label for="debtType" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                النوع
+              </label>
+              <select
+                id="debtType"
+                class="w-full text-lg font-bold px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              >
+                <option value="سلفة">سلفة</option>
+                <option value="قسط">قسط</option>
+                <option value="دين">دين</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-2">
+              <label for="debtTotal" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                المبلغ الكلي (د.ع)
+              </label>
+              <input
+                id="debtTotal"
+                type="number"
+                min="1000"
+                step="1000"
+                required
+                placeholder="600000"
+                oninput="syncDebtPaidOnAdd()"
+                class="w-full text-lg font-extrabold num-display px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="lg:col-span-2">
+              <label for="debtMonthly" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                القسط الشهري (د.ع)
+              </label>
+              <input
+                id="debtMonthly"
+                type="number"
+                min="0"
+                step="1000"
+                required
+                placeholder="100000"
+                class="w-full text-lg font-extrabold num-display px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="debtPaid" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
+                المدفوع حتى الآن (د.ع)
+              </label>
+              <input
+                id="debtPaid"
+                type="number"
+                min="0"
+                step="1000"
+                placeholder="0"
+                class="w-full text-lg font-extrabold num-display px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
+              />
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-12 flex justify-end">
+              <button
+                type="submit"
+                class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-lg transition cursor-pointer shadow-sm"
+              >
+                + إضافة سلفة أو قسط أو دين
+              </button>
+            </div>
+          </form>
+
+          <!-- جدول السلف والديون والأقساط -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-950 border-b border-slate-200 text-sm sm:text-base lg:text-lg">
+                  <th class="py-3.5 px-3 font-black">الجهة / الشخص</th>
+                  <th class="py-3.5 px-3 font-black">النوع</th>
+                  <th class="py-3.5 px-3 font-black">المبلغ الكلي</th>
+                  <th class="py-3.5 px-3 font-black">القسط الشهري</th>
+                  <th class="py-3.5 px-3 font-black">المدفوع</th>
+                  <th class="py-3.5 px-3 font-black">المتبقي الكلي</th>
+                  <th class="py-3.5 px-3 font-black">حالة السداد</th>
+                  <th class="py-3.5 px-3 font-black text-center no-print">إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="debtsTableBody" class="divide-y divide-slate-200 text-sm sm:text-base lg:text-lg font-semibold">
+                <!-- تُملأ تلقائياً عبر الجافاسكربت -->
+              </tbody>
+              <tfoot>
+                <tr class="bg-rose-50/70 text-slate-950 font-black text-base sm:text-lg lg:text-xl border-t-2 border-slate-300">
+                  <td colspan="3" class="py-3.5 px-3">الإجمالي</td>
+                  <td id="debtsTableMonthlyTotal" class="py-3.5 px-3 text-rose-900 num-display">0 د.ع</td>
+                  <td id="debtsTablePaidTotal" class="py-3.5 px-3 text-emerald-900 num-display">0 د.ع</td>
+                  <td id="debtsTableRemainingTotal" class="py-3.5 px-3 text-slate-950 num-display">0 د.ع</td>
+                  <td colspan="2" class="no-print"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- تذييل بهوية منصة سد -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t-2 border-slate-200 text-center space-y-1.5">
+      <div class="inline-flex items-center justify-center gap-2.5">
+        <svg class="w-7 h-7" aria-hidden="true">
+          <use href="#sad-platform-logo"></use>
+        </svg>
+        <span class="text-lg font-black text-slate-950">منصة سد — SAD PLATFORM</span>
+      </div>
+      <p class="text-sm sm:text-base font-bold text-slate-700 muted-text">
+        السد اللي يوقف العشوائية • جميع الحسابات تُعرض بالدينار العراقي (د.ع) وتُحفظ تلقائياً على جهازك.
+      </p>
+    </footer>
+
   </div>
-
-  <!-- المحتوى الرئيسي -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-7">
-
-    <!-- شريط الأدوات السريعة: استعادة بيانات تجريبية وتصفير البيانات -->
-    <section class="surface-card bg-white rounded-3xl p-4 sm:p-5 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4 no-print">
-      <div class="flex items-center gap-2.5 text-slate-700 muted-text text-sm sm:text-base font-bold">
-        <span class="inline-block w-3 h-3 rounded-full bg-emerald-600"></span>
-        <span>أرقامك محفوظة تلقائياً في جهازك ومتصفحك، ولا تُرسل لأي جهة خارجية.</span>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onclick="openResetModal()"
-          class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-950 border-2 border-rose-300 font-extrabold text-sm sm:text-base transition cursor-pointer"
-        >
-          🗑️ تصفير البيانات
-        </button>
-      </div>
-    </section>
-
-    <!-- القسم الأول: بطاقات الملخص العلوية وشريط التقدم -->
-    <section aria-labelledby="dashboardHeading" class="space-y-5 print-break">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 id="dashboardHeading" class="text-2xl sm:text-3xl font-black text-slate-950">
-            ملخص الراتب والمصاريف والسلف الشهري
-          </h1>
-          <p class="text-sm sm:text-base font-bold text-slate-600 muted-text">
-            أدخل راتبك وأي دخل إضافي لترى استقطاعات السلف والمصاريف والصافي المتبقي فوراً
-          </p>
-        </div>
-        <span id="budgetHealthPill" class="soft-badge text-base font-black px-4 py-2 rounded-2xl bg-emerald-100 text-emerald-950 border border-emerald-300">
-          فائض ممتاز
-        </span>
-      </div>
-
-      <!-- بطاقة إدخال الراتب الأساسي والدخل الإضافي -->
-      <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label for="baseSalaryInput" class="block text-lg sm:text-xl font-extrabold text-slate-950 mb-2">
-              الراتب الشهري الأساسي (د.ع)
-            </label>
-            <div class="relative">
-              <input
-                id="baseSalaryInput"
-                type="number"
-                min="0"
-                step="5000"
-                placeholder="مثلاً: 1000000"
-                oninput="updateIncome()"
-                class="w-full text-xl sm:text-2xl font-extrabold num-display px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-              />
-              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-slate-600 muted-text pointer-events-none">
-                د.ع
-              </span>
-            </div>
-            <p id="baseSalaryFormatted" class="mt-1.5 text-sm sm:text-base font-bold text-emerald-900 num-display"></p>
-          </div>
-
-          <div>
-            <label for="extraIncomeInput" class="block text-lg sm:text-xl font-extrabold text-slate-950 mb-2">
-              دخل إضافي هذا الشهر (د.ع)
-            </label>
-            <div class="relative">
-              <input
-                id="extraIncomeInput"
-                type="number"
-                min="0"
-                step="5000"
-                placeholder="مثلاً: عمل إضافي أو مكافأة"
-                oninput="updateIncome()"
-                class="w-full text-xl sm:text-2xl font-extrabold num-display px-4 py-3.5 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-              />
-              <span class="absolute left-4 top-1/2 -translate-y-1/2 text-base font-extrabold text-slate-600 muted-text pointer-events-none">
-                د.ع
-              </span>
-            </div>
-            <p id="extraIncomeFormatted" class="mt-1.5 text-sm sm:text-base font-bold text-slate-600 muted-text num-display"></p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4 بطاقات ملخص رئيسية -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        <!-- البطاقة 1: إجمالي الدخل -->
-        <div class="surface-card bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex flex-col justify-between">
-          <div class="text-base sm:text-lg font-extrabold text-slate-700 muted-text">
-            إجمالي الدخل
-          </div>
-          <div id="cardTotalIncome" class="text-2xl sm:text-3xl font-black text-slate-950 num-display my-2">
-            0 د.ع
-          </div>
-          <div class="text-sm font-bold text-slate-500 muted-text">
-            الراتب الأساسي + الدخل الإضافي
-          </div>
-        </div>
-
-        <!-- البطاقة 2: استقطاعات السلف والديون -->
-        <div class="surface-card bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex flex-col justify-between">
-          <div class="text-base sm:text-lg font-extrabold text-slate-700 muted-text">
-            استقطاعات السلف والديون
-          </div>
-          <div id="cardMonthlyDebts" class="text-2xl sm:text-3xl font-black text-rose-900 num-display my-2">
-            0 د.ع
-          </div>
-          <div id="cardDebtsTotalRemaining" class="text-sm font-bold text-slate-500 muted-text num-display">
-            المتبقي الكلي للالتزامات: 0 د.ع
-          </div>
-        </div>
-
-        <!-- البطاقة 3: إجمالي المصاريف -->
-        <div class="surface-card bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm flex flex-col justify-between">
-          <div class="text-base sm:text-lg font-extrabold text-slate-700 muted-text">
-            إجمالي المصاريف
-          </div>
-          <div id="cardTotalExpenses" class="text-2xl sm:text-3xl font-black text-slate-900 num-display my-2">
-            0 د.ع
-          </div>
-          <div id="cardExpensesCount" class="text-sm font-bold text-slate-500 muted-text">
-            0 بند مصروف مسجل
-          </div>
-        </div>
-
-        <!-- البطاقة 4: الصافي المتبقي -->
-        <div id="remainingCard" class="surface-card rounded-3xl p-5 border-2 transition-colors shadow-sm flex flex-col justify-between bg-emerald-50 border-emerald-500">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-base sm:text-lg font-black text-slate-900">
-              الصافي المتبقي
-            </span>
-            <span id="remainingStatusTag" class="text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950">
-              فائض ممتاز
-            </span>
-          </div>
-          <div id="cardRemaining" class="text-2xl sm:text-3xl font-black text-emerald-900 num-display my-2">
-            0 د.ع
-          </div>
-          <div id="remainingStatusMessage" class="text-sm font-bold text-emerald-950">
-            أدخل راتبك لبدء الحساب الشهري.
-          </div>
-        </div>
-      </div>
-
-      <!-- شريط التقدم البصري ونسب التوزيع -->
-      <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-base sm:text-lg font-extrabold text-slate-950">
-          <span>نسبة توزيع الدخل الشهري</span>
-          <span id="progressSummaryText" class="num-display text-slate-800 muted-text">0% مستقطع ومصروف</span>
-        </div>
-
-        <div class="w-full h-7 rounded-full bg-slate-200 overflow-hidden flex border border-slate-300" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="budgetProgressBar">
-          <div id="barDebts" class="h-full bg-rose-800 transition-all duration-300" style="width: 0%" title="استقطاعات السلف والديون"></div>
-          <div id="barExpenses" class="h-full bg-slate-600 transition-all duration-300" style="width: 0%" title="إجمالي المصاريف"></div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-5 text-sm sm:text-base font-bold text-slate-700 muted-text pt-1">
-          <div class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-md bg-rose-800 inline-block"></span>
-            <span id="legendDebts" class="num-display">سلف وديون: 0%</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-md bg-slate-600 inline-block"></span>
-            <span id="legendExpenses" class="num-display">مصاريف: 0%</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <span class="w-4 h-4 rounded-md bg-emerald-600 inline-block"></span>
-            <span id="legendRemaining" class="num-display">الصافي المتبقي: 100%</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- القسم الثاني: المصاريف اليومية والثابتة -->
-    <section aria-labelledby="expensesHeading" class="space-y-4 print-break">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="expensesHeading" class="text-2xl sm:text-3xl font-black text-slate-950">
-          المصاريف اليومية والثابتة
-        </h2>
-        <span class="soft-badge text-base sm:text-lg font-extrabold px-4 py-1.5 rounded-2xl bg-slate-100 text-slate-950 border border-slate-300 num-display" id="expensesTotalBadge">
-          المجموع: 0 د.ع
-        </span>
-      </div>
-
-      <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-        <!-- أزرار إضافة سريعة لبنود شائعة في العراق -->
-        <div class="no-print">
-          <p class="text-base font-extrabold text-slate-800 muted-text mb-2.5">
-            إضافة سريعة لبنود شائعة (تعبئة فورية للبند والفئة):
-          </p>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="pickQuickExpense('معيشة ومسواك', 'معيشة وطعام')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
-              🛒 معيشة ومسواك
-            </button>
-            <button type="button" onclick="pickQuickExpense('اشتراك مولدة', 'إيجار وفواتير')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
-              ⚡ اشتراك مولدة
-            </button>
-            <button type="button" onclick="pickQuickExpense('اشتراك إنترنت', 'إيجار وفواتير')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
-              📶 اشتراك إنترنت
-            </button>
-            <button type="button" onclick="pickQuickExpense('إيجار المنزل', 'إيجار وفواتير')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
-              🏠 إيجار المنزل
-            </button>
-            <button type="button" onclick="pickQuickExpense('مواصلات ووقود', 'مواصلات')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
-              🚕 مواصلات ووقود
-            </button>
-            <button type="button" onclick="pickQuickExpense('علاج ومراجعة طبية', 'صحة')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-100 text-slate-950 hover:text-emerald-950 border border-slate-300 font-bold text-sm sm:text-base transition cursor-pointer">
-              💊 علاج ومراجعة طبية
-            </button>
-          </div>
-        </div>
-
-        <!-- نموذج إضافة مصروف -->
-        <form id="expenseForm" onsubmit="addExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end no-print">
-          <div class="lg:col-span-2">
-            <label for="expenseDate" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              التاريخ
-            </label>
-            <input
-              id="expenseDate"
-              type="date"
-              required
-              class="w-full text-base sm:text-lg font-bold num-display px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="lg:col-span-4">
-            <label for="expenseName" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              البند / الوصف
-            </label>
-            <input
-              id="expenseName"
-              type="text"
-              required
-              placeholder="مثلاً: مسواك أو أجرة مولدة"
-              class="w-full text-lg font-bold px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="lg:col-span-3">
-            <label for="expenseCategory" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              الفئة
-            </label>
-            <select
-              id="expenseCategory"
-              class="w-full text-lg font-bold px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            >
-              <option value="معيشة وطعام">معيشة وطعام</option>
-              <option value="إيجار وفواتير">إيجار وفواتير</option>
-              <option value="مواصلات">مواصلات</option>
-              <option value="صحة">صحة</option>
-              <option value="متفرقات">متفرقات</option>
-            </select>
-          </div>
-
-          <div class="lg:col-span-3">
-            <label for="expenseAmount" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              المبلغ (د.ع)
-            </label>
-            <input
-              id="expenseAmount"
-              type="number"
-              min="250"
-              step="250"
-              required
-              placeholder="مثلاً: 25000"
-              class="w-full text-lg font-extrabold num-display px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="sm:col-span-2 lg:col-span-12 flex justify-end">
-            <button
-              type="submit"
-              class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-lg transition cursor-pointer shadow-sm"
-            >
-              + إضافة مصروف
-            </button>
-          </div>
-        </form>
-
-        <!-- جدول المصاريف المسجلة -->
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-right border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-950 border-b border-slate-200 text-base sm:text-lg">
-                <th class="py-3.5 px-4 font-black">التاريخ</th>
-                <th class="py-3.5 px-4 font-black">البند / الوصف</th>
-                <th class="py-3.5 px-4 font-black">الفئة</th>
-                <th class="py-3.5 px-4 font-black">المبلغ</th>
-                <th class="py-3.5 px-4 font-black text-center no-print">حذف</th>
-              </tr>
-            </thead>
-            <tbody id="expensesTableBody" class="divide-y divide-slate-200 text-base sm:text-lg font-semibold">
-              <!-- تُملأ تلقائياً عبر الجافاسكربت -->
-            </tbody>
-            <tfoot>
-              <tr class="bg-slate-100/80 text-slate-950 font-black text-lg sm:text-xl border-t-2 border-slate-300">
-                <td colspan="3" class="py-3.5 px-4">المجموع الكلي للمصاريف</td>
-                <td id="expensesTableTotal" class="py-3.5 px-4 text-slate-950 num-display">0 د.ع</td>
-                <td class="no-print"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- القسم الثالث: السلف والديون والأقساط -->
-    <section aria-labelledby="debtsHeading" class="space-y-4 print-break">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="debtsHeading" class="text-2xl sm:text-3xl font-black text-slate-950">
-          السلف والديون والأقساط
-        </h2>
-        <span class="soft-badge text-base sm:text-lg font-extrabold px-4 py-1.5 rounded-2xl bg-rose-100 text-rose-950 border border-rose-300 num-display" id="debtsMonthlyBadge">
-          الاستقطاع الشهري: 0 د.ع
-        </span>
-      </div>
-
-      <div class="surface-card bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-        <!-- نموذج إضافة التزام جديد (سلفة / قسط / دين) -->
-        <form id="debtForm" onsubmit="addDebt(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end no-print">
-          <div class="lg:col-span-3">
-            <label for="debtParty" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              اسم الجهة أو الشخص
-            </label>
-            <input
-              id="debtParty"
-              type="text"
-              required
-              placeholder="مثلاً: سلفة الدائرة أو مصرف"
-              class="w-full text-lg font-bold px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="lg:col-span-2">
-            <label for="debtType" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              النوع
-            </label>
-            <select
-              id="debtType"
-              class="w-full text-lg font-bold px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            >
-              <option value="سلفة">سلفة</option>
-              <option value="قسط">قسط</option>
-              <option value="دين">دين</option>
-            </select>
-          </div>
-
-          <div class="lg:col-span-2">
-            <label for="debtTotal" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              المبلغ الكلي (د.ع)
-            </label>
-            <input
-              id="debtTotal"
-              type="number"
-              min="1000"
-              step="1000"
-              required
-              placeholder="600000"
-              oninput="syncDebtPaidOnAdd()"
-              class="w-full text-lg font-extrabold num-display px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="lg:col-span-2">
-            <label for="debtMonthly" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              القسط الشهري (د.ع)
-            </label>
-            <input
-              id="debtMonthly"
-              type="number"
-              min="0"
-              step="1000"
-              required
-              placeholder="100000"
-              class="w-full text-lg font-extrabold num-display px-3 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="lg:col-span-3">
-            <label for="debtPaid" class="block text-base sm:text-lg font-extrabold text-slate-950 mb-1.5">
-              المدفوع حتى الآن (د.ع)
-            </label>
-            <input
-              id="debtPaid"
-              type="number"
-              min="0"
-              step="1000"
-              placeholder="0"
-              class="w-full text-lg font-extrabold num-display px-4 py-3 rounded-2xl border-2 border-slate-300 focus:border-slate-900 focus:outline-none bg-slate-50 focus:bg-white text-slate-950"
-            />
-          </div>
-
-          <div class="sm:col-span-2 lg:col-span-12 flex justify-end">
-            <button
-              type="submit"
-              class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-lg transition cursor-pointer shadow-sm"
-            >
-              + إضافة سلفة أو قسط أو دين
-            </button>
-          </div>
-        </form>
-
-        <!-- جدول السلف والديون والأقساط -->
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-right border-collapse">
-            <thead>
-              <tr class="bg-slate-100 text-slate-950 border-b border-slate-200 text-sm sm:text-base lg:text-lg">
-                <th class="py-3.5 px-3 font-black">الجهة / الشخص</th>
-                <th class="py-3.5 px-3 font-black">النوع</th>
-                <th class="py-3.5 px-3 font-black">المبلغ الكلي</th>
-                <th class="py-3.5 px-3 font-black">القسط الشهري</th>
-                <th class="py-3.5 px-3 font-black">المدفوع</th>
-                <th class="py-3.5 px-3 font-black">المتبقي الكلي</th>
-                <th class="py-3.5 px-3 font-black">حالة السداد</th>
-                <th class="py-3.5 px-3 font-black text-center no-print">إجراء</th>
-              </tr>
-            </thead>
-            <tbody id="debtsTableBody" class="divide-y divide-slate-200 text-sm sm:text-base lg:text-lg font-semibold">
-              <!-- تُملأ تلقائياً عبر الجافاسكربت -->
-            </tbody>
-            <tfoot>
-              <tr class="bg-rose-50/70 text-slate-950 font-black text-base sm:text-lg lg:text-xl border-t-2 border-slate-300">
-                <td colspan="3" class="py-3.5 px-3">الإجمالي</td>
-                <td id="debtsTableMonthlyTotal" class="py-3.5 px-3 text-rose-900 num-display">0 د.ع</td>
-                <td id="debtsTablePaidTotal" class="py-3.5 px-3 text-emerald-900 num-display">0 د.ع</td>
-                <td id="debtsTableRemainingTotal" class="py-3.5 px-3 text-slate-950 num-display">0 د.ع</td>
-                <td colspan="2" class="no-print"></td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- تذييل بهوية منصة سد -->
-  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-6 border-t-2 border-slate-200 text-center space-y-1.5">
-    <div class="inline-flex items-center justify-center gap-2.5">
-      <svg class="w-7 h-7" aria-hidden="true">
-        <use href="#sad-platform-logo"></use>
-      </svg>
-      <span class="text-lg font-black text-slate-950">منصة سد — SAD PLATFORM</span>
-    </div>
-    <p class="text-sm sm:text-base font-bold text-slate-700 muted-text">
-      السد اللي يوقف العشوائية • جميع الحسابات تُعرض بالدينار العراقي (د.ع) وتُحفظ تلقائياً على جهازك.
-    </p>
-  </footer>
 
   <!-- نافذة تأكيد تصفير البيانات (بدون استخدام alert أو confirm) -->
   <div id="resetModal" class="fixed inset-0 z-50 bg-slate-950/60 hidden items-center justify-center p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
@@ -657,7 +746,7 @@
         تأكيد تصفير البيانات
       </h3>
       <p class="text-base sm:text-lg font-bold text-slate-700 muted-text">
-        سيتم مسح الراتب والمصاريف والسلف الحالية من هذا المتصفح. هل أنت متأكد من المتابعة؟
+        سيتم مسح الراتب والمصاريف والسلف الحالية من هذا المتصفح وإرجاع النظام إلى 0 د.ع. هل أنت متأكد من المتابعة؟
       </p>
       <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
         <button
@@ -680,12 +769,21 @@
 
   <script>
     /**
-     * مفتاح التخزين المحلي لمنصة سد (SAD PLATFORM)
+     * =========================================================================
+     * رمز التفعيل الداخلي لمنصة سد (SAD PLATFORM)
+     * يمكنك تعديله من هنا بسهولة قبل الرفع، ولا يُعرض في الواجهة.
+     * =========================================================================
      */
-    const STORAGE_KEY = 'sad_platform_salary_dashboard_zero_v1';
+    const ACCESS_CODE = 'SAD5000';
 
     /**
-     * حالة فارغة ومصفرة بالكامل للنظام
+     * مفاتيح التخزين المحلي في المتصفح (localStorage)
+     */
+    const ACCESS_STORAGE_KEY = 'sad_platform_access_unlocked_v1';
+    const DATA_STORAGE_KEY = 'sad_platform_salary_dashboard_zero_v1';
+
+    /**
+     * حالة النظام الافتراضية المصفرة بالكامل (0 د.ع) بدون بيانات تجريبية
      */
     function getEmptyState() {
       return {
@@ -699,6 +797,95 @@
     }
 
     let appState = getEmptyState();
+
+    /**
+     * التحقق من حالة فتح القفل المخزّنة في localStorage
+     */
+    function isAccessUnlocked() {
+      try {
+        return localStorage.getItem(ACCESS_STORAGE_KEY) === 'true';
+      } catch (err) {
+        return false;
+      }
+    }
+
+    /**
+     * حفظ حالة فتح القفل في localStorage
+     */
+    function setAccessUnlocked(unlocked) {
+      try {
+        if (unlocked) {
+          localStorage.setItem(ACCESS_STORAGE_KEY, 'true');
+        } else {
+          localStorage.removeItem(ACCESS_STORAGE_KEY);
+        }
+      } catch (err) {
+        // تجاهل أخطاء التخزين في الأوضاع المقيدة
+      }
+    }
+
+    /**
+     * إظهار شاشة رمز التفعيل أو لوحة التحكم وضمان بقاء حقل الرمز فارغاً
+     */
+    function syncGateVisibility() {
+      const gateEl = document.getElementById('accessGateScreen');
+      const shellEl = document.getElementById('appShell');
+
+      if (isAccessUnlocked()) {
+        gateEl.classList.add('hidden');
+        shellEl.classList.remove('hidden');
+      } else {
+        shellEl.classList.add('hidden');
+        gateEl.classList.remove('hidden');
+        const inputEl = document.getElementById('accessCodeInput');
+        if (inputEl) {
+          inputEl.value = '';
+          setTimeout(() => inputEl.focus(), 50);
+        }
+      }
+    }
+
+    /**
+     * إخفاء رسالة الخطأ عند تعديل رمز التفعيل
+     */
+    function clearAccessError() {
+      const errEl = document.getElementById('accessCodeError');
+      if (errEl) {
+        errEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * التحقق من رمز التفعيل وفتح النظام
+     */
+    function unlockWithCode(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById('accessCodeInput');
+      const errEl = document.getElementById('accessCodeError');
+      const entered = (inputEl.value || '').trim().toUpperCase();
+      const expected = String(ACCESS_CODE || '').trim().toUpperCase();
+
+      if (entered === expected && expected.length > 0) {
+        errEl.classList.add('hidden');
+        inputEl.value = '';
+        setAccessUnlocked(true);
+        syncGateVisibility();
+        renderAll();
+        showToast('تم تفعيل منصة سد بنجاح.');
+      } else {
+        errEl.classList.remove('hidden');
+        inputEl.focus();
+      }
+    }
+
+    /**
+     * قفل النظام وإعادة عرض شاشة رمز التفعيل للاختبار
+     */
+    function lockApplication() {
+      setAccessUnlocked(false);
+      clearAccessError();
+      syncGateVisibility();
+    }
 
     /**
      * تاريخ اليوم بصيغة YYYY-MM-DD
@@ -782,7 +969,7 @@
      */
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(appState));
         const statusEl = document.getElementById('saveStatusText');
         if (statusEl) {
           statusEl.textContent = 'حفظ تلقائي • تم الحفظ';
@@ -801,7 +988,7 @@
      */
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(DATA_STORAGE_KEY);
         if (!raw) {
           appState = getEmptyState();
           saveState();
@@ -1045,7 +1232,7 @@
       syncInputsFromState();
       renderAll();
       closeResetModal();
-      showToast('تم تصفير جميع البيانات بنجاح.', 'warn');
+      showToast('تم تصفير جميع البيانات إلى 0 د.ع بنجاح.', 'warn');
     }
 
     /**
@@ -1078,7 +1265,8 @@
         totalRemainingDebts += m.remaining;
       });
 
-      const netRemaining = totalIncome - totalExpenses - monthlyDebts;
+      const totalOutflow = totalExpenses + monthlyDebts;
+      const netRemaining = totalIncome - totalOutflow;
 
       document.getElementById('baseSalaryFormatted').textContent =
         appState.baseSalary > 0 ? `الراتب الأساسي: ${formatIQD(appState.baseSalary)}` : 'أدخل الراتب الأساسي بالأرقام';
@@ -1086,18 +1274,20 @@
         appState.extraIncome > 0 ? `الدخل الإضافي: ${formatIQD(appState.extraIncome)}` : 'اختياري — اتركه فارغاً إن لم يوجد';
 
       document.getElementById('cardTotalIncome').textContent = formatIQD(totalIncome);
-      document.getElementById('cardMonthlyDebts').textContent = formatIQD(monthlyDebts);
-      document.getElementById('cardDebtsTotalRemaining').textContent = `المتبقي الكلي للالتزامات: ${formatIQD(totalRemainingDebts)}`;
-      document.getElementById('cardTotalExpenses').textContent = formatIQD(totalExpenses);
+      document.getElementById('cardTotalOutflow').textContent = formatIQD(totalOutflow);
+      document.getElementById('cardOutflowBreakdown').textContent =
+        `مصاريف: ${formatIQD(totalExpenses)} • استقطاعات: ${formatIQD(monthlyDebts)}`;
+      document.getElementById('cardDebtsTotalRemaining').textContent = formatIQD(totalRemainingDebts);
       document.getElementById('cardExpensesCount').textContent =
         appState.expenses.length === 0
-          ? 'لا توجد مصاريف مسجلة'
+          ? '0 بند مصروف مسجل'
           : `${appState.expenses.length} ${appState.expenses.length === 1 ? 'بند مسجل' : 'بنود مسجلة'}`;
 
-      // تحديد الحالة الذكية (فائض ممتاز / ميزانية متوازنة / عجز مالي)
+      const remRatioPct = totalIncome > 0 ? Math.round((netRemaining / totalIncome) * 100) : 0;
+
       const remCard = document.getElementById('remainingCard');
       const remValueEl = document.getElementById('cardRemaining');
-      const remMsgEl = document.getElementById('remainingStatusMessage');
+      const remRatioEl = document.getElementById('remainingRatioText');
       const remTagEl = document.getElementById('remainingStatusTag');
       const healthPillEl = document.getElementById('budgetHealthPill');
 
@@ -1109,41 +1299,41 @@
         'bg-rose-50', 'border-rose-500'
       );
       remValueEl.classList.remove('text-emerald-900', 'text-amber-900', 'text-rose-900');
-      remMsgEl.classList.remove('text-emerald-950', 'text-amber-950', 'text-rose-950');
+      remRatioEl.classList.remove('text-emerald-950', 'text-amber-950', 'text-rose-950');
 
-      let stateLabel = 'فائض ممتاز';
-      if (totalIncome === 0 && (totalExpenses > 0 || monthlyDebts > 0)) {
-        stateLabel = 'عجز مالي';
+      let stateLabel = 'فائض';
+      if (totalIncome === 0 && totalOutflow > 0) {
+        stateLabel = 'عجز';
         remCard.classList.add('bg-rose-50', 'border-rose-500');
         remValueEl.classList.add('text-rose-900');
-        remMsgEl.classList.add('text-rose-950');
-        remMsgEl.textContent = 'توجد مصاريف أو استقطاعات مسجلة ولم يُدخل الدخل بعد.';
+        remRatioEl.classList.add('text-rose-950');
+        remRatioEl.textContent = 'نسبة المتبقي: 0% • توجد مصاريف أو استقطاعات بدون دخل.';
         remTagEl.className = 'text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-950';
         healthPillEl.className = 'soft-badge text-base font-black px-4 py-2 rounded-2xl bg-rose-100 text-rose-950 border border-rose-300';
       } else if (netRemaining < 0) {
-        stateLabel = 'عجز مالي';
+        stateLabel = 'عجز';
         remCard.classList.add('bg-rose-50', 'border-rose-500');
         remValueEl.classList.add('text-rose-900');
-        remMsgEl.classList.add('text-rose-950');
-        remMsgEl.textContent = `المصاريف والاستقطاعات تتجاوز الدخل بـ ${formatIQD(Math.abs(netRemaining))}.`;
+        remRatioEl.classList.add('text-rose-950');
+        remRatioEl.textContent = `نسبة المتبقي: ${remRatioPct}% • عجز بـ ${formatIQD(Math.abs(netRemaining))}.`;
         remTagEl.className = 'text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-950';
         healthPillEl.className = 'soft-badge text-base font-black px-4 py-2 rounded-2xl bg-rose-100 text-rose-950 border border-rose-300';
       } else if (totalIncome > 0 && netRemaining < totalIncome * 0.25) {
-        stateLabel = 'ميزانية متوازنة';
+        stateLabel = 'متوازن';
         remCard.classList.add('bg-amber-50', 'border-amber-500');
         remValueEl.classList.add('text-amber-900');
-        remMsgEl.classList.add('text-amber-950');
-        remMsgEl.textContent = 'الميزانية مضبوطة مع هامش متبقي محدود هذا الشهر.';
+        remRatioEl.classList.add('text-amber-950');
+        remRatioEl.textContent = `نسبة المتبقي: ${remRatioPct}% • ميزانية متوازنة.`;
         remTagEl.className = 'text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950';
         healthPillEl.className = 'soft-badge text-base font-black px-4 py-2 rounded-2xl bg-amber-100 text-amber-950 border border-amber-300';
       } else {
-        stateLabel = 'فائض ممتاز';
+        stateLabel = 'فائض';
         remCard.classList.add('bg-emerald-50', 'border-emerald-500');
         remValueEl.classList.add('text-emerald-900');
-        remMsgEl.classList.add('text-emerald-950');
-        remMsgEl.textContent = totalIncome > 0
-          ? 'يوجد فائض مريح من دخلك الشهري بعد المصاريف والاستقطاعات.'
-          : 'أدخل الراتب الشهري لمتابعة الصافي المتبقي.';
+        remRatioEl.classList.add('text-emerald-950');
+        remRatioEl.textContent = totalIncome > 0
+          ? `نسبة المتبقي: ${remRatioPct}% • فائض شهري جيد.`
+          : 'نسبة المتبقي: 0% • أدخل راتبك لبدء الحساب.';
         remTagEl.className = 'text-xs sm:text-sm font-black px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-950';
         healthPillEl.className = 'soft-badge text-base font-black px-4 py-2 rounded-2xl bg-emerald-100 text-emerald-950 border border-emerald-300';
       }
@@ -1151,11 +1341,10 @@
       remTagEl.textContent = stateLabel;
       healthPillEl.textContent = stateLabel;
 
-      // تحديث شريط التقدم والنسب
       const debtPct = totalIncome > 0 ? Math.min(100, Math.round((monthlyDebts / totalIncome) * 100)) : 0;
       const expPct = totalIncome > 0 ? Math.min(100 - debtPct, Math.round((totalExpenses / totalIncome) * 100)) : 0;
       const usedPct = Math.min(100, debtPct + expPct);
-      const remPct = totalIncome > 0 ? Math.max(0, 100 - usedPct) : 0;
+      const displayRemPct = totalIncome > 0 ? Math.max(0, 100 - usedPct) : 0;
 
       document.getElementById('barDebts').style.width = `${debtPct}%`;
       document.getElementById('barExpenses').style.width = `${expPct}%`;
@@ -1164,13 +1353,14 @@
       progBar.setAttribute('aria-valuenow', String(usedPct));
 
       document.getElementById('progressSummaryText').textContent =
-        netRemaining < 0 ? 'تجاوز للدخل الشهري (عجز)' : `${usedPct}% مستقطع ومصروف — ${remPct}% متبقي`;
+        netRemaining < 0
+          ? `تجاوز للدخل الشهري (نسبة المتبقي ${remRatioPct}%)`
+          : `${usedPct}% مستقطع ومصروف • ${displayRemPct}% متبقي`;
 
       document.getElementById('legendDebts').textContent = `سلف وديون: ${debtPct}%`;
       document.getElementById('legendExpenses').textContent = `مصاريف: ${expPct}%`;
-      document.getElementById('legendRemaining').textContent = `الصافي المتبقي: ${remPct}%`;
+      document.getElementById('legendRemaining').textContent = `نسبة المتبقي: ${totalIncome > 0 ? remRatioPct : 0}%`;
 
-      // تحديث المجاميع
       document.getElementById('expensesTotalBadge').textContent = `المجموع: ${formatIQD(totalExpenses)}`;
       document.getElementById('expensesTableTotal').textContent = formatIQD(totalExpenses);
       document.getElementById('debtsMonthlyBadge').textContent = `الاستقطاع الشهري: ${formatIQD(monthlyDebts)}`;
@@ -1300,13 +1490,14 @@
     }
 
     /**
-     * بدء تشغيل التطبيق
+     * تهيئة التطبيق عند التحميل
      */
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
       applyAccessibilitySettings();
       syncInputsFromState();
       renderAll();
+      syncGateVisibility();
     });
   </script>
 </body>
