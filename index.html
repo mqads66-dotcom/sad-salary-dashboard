@@ -213,14 +213,6 @@
       <div class="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onclick="restoreSampleData()"
-          class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-950 border-2 border-slate-300 font-extrabold text-sm sm:text-base transition cursor-pointer"
-        >
-          ✨ استعادة بيانات تجريبية
-        </button>
-
-        <button
-          type="button"
           onclick="openResetModal()"
           class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-950 border-2 border-rose-300 font-extrabold text-sm sm:text-base transition cursor-pointer"
         >
@@ -690,10 +682,10 @@
     /**
      * مفتاح التخزين المحلي لمنصة سد (SAD PLATFORM)
      */
-    const STORAGE_KEY = 'sad_platform_salary_dashboard_v2';
+    const STORAGE_KEY = 'sad_platform_salary_dashboard_zero_v1';
 
     /**
-     * حالة فارغة للنظام
+     * حالة فارغة ومصفرة بالكامل للنظام
      */
     function getEmptyState() {
       return {
@@ -703,31 +695,6 @@
         debts: [],
         fontScaleMode: 0, // 0: عادي، 1: كبير، 2: كبير جداً
         highContrast: false,
-      };
-    }
-
-    /**
-     * بيانات تجريبية واقعية قابلة للتعديل والتصفير والاستعادة
-     */
-    function getSampleState() {
-      const today = getTodayISO();
-      return {
-        baseSalary: 1200000,
-        extraIncome: 150000,
-        expenses: [
-          { id: 'exp-1', date: today, name: 'معيشة ومسواك أسبوعي', category: 'معيشة وطعام', amount: 180000 },
-          { id: 'exp-2', date: today, name: 'اشتراك مولدة الحي', category: 'إيجار وفواتير', amount: 85000 },
-          { id: 'exp-3', date: today, name: 'اشتراك إنترنت منزلي', category: 'إيجار وفواتير', amount: 35000 },
-          { id: 'exp-4', date: today, name: 'مواصلات وتنقلات', category: 'مواصلات', amount: 60000 },
-          { id: 'exp-5', date: today, name: 'أدوية ومستلزمات صحية', category: 'صحة', amount: 50000 },
-        ],
-        debts: [
-          { id: 'debt-1', party: 'سلفة الدائرة', type: 'سلفة', total: 600000, monthly: 100000, paid: 200000 },
-          { id: 'debt-2', party: 'قسط جهاز منزلي', type: 'قسط', total: 450000, monthly: 75000, paid: 450000 },
-          { id: 'debt-3', party: 'دين صيدلية الحي', type: 'دين', total: 200000, monthly: 50000, paid: 100000 },
-        ],
-        fontScaleMode: appState ? appState.fontScaleMode : 0,
-        highContrast: appState ? appState.highContrast : false,
       };
     }
 
@@ -830,13 +797,13 @@
     }
 
     /**
-     * تحميل البيانات من localStorage أو تهيئة البيانات التجريبية لأول زيارة
+     * تحميل البيانات من localStorage أو تهيئة حالة مصفرة بالكامل لأول زيارة
      */
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
-          appState = getSampleState();
+          appState = getEmptyState();
           saveState();
           return;
         }
@@ -1051,17 +1018,6 @@
       saveState();
       renderAll();
       showToast('تم حذف البند من قائمة السلف والديون.');
-    }
-
-    /**
-     * استعادة البيانات التجريبية
-     */
-    function restoreSampleData() {
-      appState = getSampleState();
-      saveState();
-      syncInputsFromState();
-      renderAll();
-      showToast('تمت استعادة البيانات التجريبية الجاهزة للتجربة.');
     }
 
     /**
